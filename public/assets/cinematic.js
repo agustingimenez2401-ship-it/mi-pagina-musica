@@ -1,33 +1,36 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches) return;
   const entry = document.querySelector('#entry');
   const configs = [
     { id: 'entrySmokeCanvas', count: innerWidth < 650 ? 7 : 16, strength: .82, floor: .80, ceiling: 1.10 },
     { id: 'pageSmokeCanvas', count: innerWidth < 650 ? 4 : 9, strength: .22, floor: .70, ceiling: 1.12 }
   ];
-  const scenes = configs.map(config => {
-    const canvas = document.getElementById(config.id);
-    const ctx = canvas?.getContext('2d', { alpha: true, desynchronized: true });
-    if (!canvas || !ctx) return null;
-    const random = (() => { let seed = config.id.length * 719 + 4021; return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; })();
-    const clouds = Array.from({ length: config.count }, (_, i) => ({
-      x: random() * 1.3 - .15, y: config.floor + random() * (config.ceiling - config.floor),
-      size: .14 + random() * .23, rise: .006 + random() * .011,
-      drift: (random() - .5) * .022, sway: .005 + random() * .012,
-      phase: random() * Math.PI * 2, alpha: .55 + random() * .4,
-      texture: makeCloudTexture(random() * 50 + i)
-    }));
-    function resize() {
-      const box = canvas.getBoundingClientRect();
-      if (!box.width || !box.height) return;
-      const dpr = Math.min(devicePixelRatio || 1, innerWidth < 650 ? 1 : 1.2);
-      canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize(); new ResizeObserver(resize).observe(canvas);
-    return { config, canvas, ctx, clouds, resize, width: () => canvas.clientWidth, height: () => canvas.clientHeight, last: 0 };
-  }).filter(Boolean);
+  let scenes = [];
+  function initializeScenes() {
+    if (scenes.length) return;
+    scenes = configs.map(config => {
+      const canvas = document.getElementById(config.id);
+      const ctx = canvas?.getContext('2d', { alpha: true, desynchronized: true });
+      if (!canvas || !ctx) return null;
+      const random = (() => { let seed = config.id.length * 719 + 4021; return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; })();
+      const clouds = Array.from({ length: config.count }, (_, i) => ({
+        x: random() * 1.3 - .15, y: config.floor + random() * (config.ceiling - config.floor),
+        size: .14 + random() * .23, rise: .018 + random() * .018,
+        drift: (random() - .5) * .075, sway: .018 + random() * .026,
+        phase: random() * Math.PI * 2, alpha: .55 + random() * .4,
+        texture: makeCloudTexture(random() * 50 + i)
+      }));
+      function resize() {
+        const box = canvas.getBoundingClientRect();
+        if (!box.width || !box.height) return;
+        const dpr = Math.min(devicePixelRatio || 1, innerWidth < 650 ? 1 : 1.2);
+        canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize(); new ResizeObserver(resize).observe(canvas);
+      return { config, canvas, ctx, clouds, resize, width: () => canvas.clientWidth, height: () => canvas.clientHeight, last: 0 };
+    }).filter(Boolean);
+  }
 
   function makeCloudTexture(seed) {
     const size = 176, tex = document.createElement('canvas'); tex.width = tex.height = size;
@@ -83,7 +86,8 @@
     raf = requestAnimationFrame(frame);
   }
   function start() {
-    if (reduced.matches) return;
+    if (reduced.matches) { stop(); return; }
+    initializeScenes();
     scenes.forEach(scene => { if (visible(scene)) scene.resize(); });
     if (!raf) raf = requestAnimationFrame(frame);
   }

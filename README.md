@@ -16,14 +16,15 @@ Los reproductores de YouTube y Spotify no entregan el audio al editor para incor
 - `functions/`: inicio de sesión, lectura/guardado, comentarios, reacciones y dedicatorias.
 - `wrangler.toml`: configuración de Pages.
 
-## Preparar Cloudflare Pages
+## Publicar en Cloudflare (Worker `mi-pagina-musica`)
 
-1. Creá un proyecto Pages. Como este proyecto incluye Pages Functions, desplegalo con Wrangler o conectalo a Git. El método de arrastrar y soltar del panel no compila `functions`.
-2. Desde la carpeta raíz, ejecutá `npx wrangler pages deploy public --project-name NOMBRE_DEL_PROYECTO`.
-3. En Workers & Pages → tu proyecto → Settings → Functions, agregá una binding de KV llamada exactamente `MUSIC_DATA`.
-4. En Settings → Variables and Secrets, agregá `ADMIN_PASSWORD` y `COOKIE_SECRET` como secretos. Elegí una clave para tu copia y una cadena aleatoria larga para firmar la sesión.
-5. Desplegá de nuevo y abrí `tudominio.com/admin/`.
+Este proyecto se publica como **Worker con archivos estáticos**, no como Pages.
 
-La clave no está escrita en los archivos públicos. KV hace que las personalizaciones, comentarios y aportes se compartan entre visitantes. Sin la binding `MUSIC_DATA`, la página abre con los datos iniciales, pero no sincroniza cambios.
+1. `wrangler.toml` define el Worker (`src/index.js`), la carpeta `public/` como archivos estáticos y el KV enlazado como `music_data`. Confirmá que el `id` del KV es el que el Worker usa hoy.
+2. `ADMIN_PASSWORD` y `COOKIE_SECRET` deben estar como **secretos** en Cloudflare (Settings → Variables and Secrets). No se escriben en ningún archivo.
+3. Publicá con `npx wrangler deploy` o conectando el repositorio de GitHub a los Workers Builds.
+4. Abrí `tudominio.com/admin/`.
+
+La clave no está escrita en los archivos públicos. KV hace que las personalizaciones, comentarios y aportes se compartan entre visitantes. Sin el KV enlazado (`music_data`), la página abre con los datos iniciales, pero no sincroniza cambios.
 
 Los audios propios aceptan hasta 8 MB. Las imágenes se guardan en KV.

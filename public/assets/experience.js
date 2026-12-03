@@ -1,24 +1,39 @@
 (() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = motionPreference.matches;
   const atmosphere = document.querySelector('.page-atmosphere');
   const entry = document.querySelector('#entry');
+  const dust = document.querySelector('#atmosphereDust');
 
-  if (atmosphere && !reduced) {
-    const dust = document.querySelector('#atmosphereDust');
-    const count = window.innerWidth < 650 ? 9 : 19;
-    for (let i = 0; i < count; i += 1) {
-      const speck = document.createElement('i');
-      speck.className = 'dust-speck';
-      speck.style.left = `${Math.random() * 100}%`;
-      speck.style.top = `${Math.random() * 100}%`;
-      speck.style.setProperty('--duration', `${9 + Math.random() * 15}s`);
-      speck.style.setProperty('--delay', `${-Math.random() * 20}s`);
-      speck.style.setProperty('--drift', `${Math.round(Math.random() * 56 - 28)}px`);
-      dust?.append(speck);
+  function syncMotion() {
+    reduced = motionPreference.matches;
+    if (dust) dust.replaceChildren();
+    if (reduced) {
+      document.documentElement.style.setProperty('--pointer-x', '0px');
+      document.documentElement.style.setProperty('--pointer-y', '0px');
+      entry?.style.setProperty('--entry-x', '0px');
+      entry?.style.setProperty('--entry-y', '0px');
     }
+    if (atmosphere && !reduced) {
+      const count = window.innerWidth < 650 ? 9 : 19;
+      for (let i = 0; i < count; i += 1) {
+        const speck = document.createElement('i');
+        speck.className = 'dust-speck';
+        speck.style.left = `${Math.random() * 100}%`;
+        speck.style.top = `${Math.random() * 100}%`;
+        speck.style.setProperty('--duration', `${9 + Math.random() * 15}s`);
+        speck.style.setProperty('--delay', `${-Math.random() * 20}s`);
+        speck.style.setProperty('--drift', `${Math.round(Math.random() * 56 - 28)}px`);
+        dust?.append(speck);
+      }
+    }
+  }
+  syncMotion();
+  motionPreference.addEventListener?.('change', syncMotion);
 
-    let frame = 0;
-    window.addEventListener('pointermove', (event) => {
+  let frame = 0;
+  window.addEventListener('pointermove', (event) => {
+      if (reduced) return;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         const x = (event.clientX / window.innerWidth - 0.5) * 15;
@@ -30,7 +45,6 @@
         frame = 0;
       });
     }, { passive: true });
-  }
 
   const revealTargets = document.querySelectorAll('.hero-grid, .music-section, .footer');
   if (!reduced && 'IntersectionObserver' in window) {
