@@ -1,0 +1,17 @@
+/* Etapa 1 — ajustes de pulido. Archivo independiente: borrar su <link> en index.html lo revierte. */
+
+/* Móvil: la imagen de referencia trae la tarjeta y los botones dibujados.
+   Con "center" esos bordes asomaban alrededor de la tarjeta real. Se reencuadra
+   hacia la zona de corona y firma (la imagen no se modifica). */
+@media (max-width: 650px) {
+  .entry-reference { object-position: 88% center; }
+}
+
+/* Móvil: una regla anterior (max-width:800px) dejaba la tarjeta con altura fija
+   y un hueco vacío debajo de los botones. Se ajusta al contenido. */
+@media (max-width: 800px) {
+  .entry-card { height: auto; min-height: 0; padding-bottom: 22px; }
+}
+
+/* Reproductor: fondo oscuro mientras el video no cargó (evita el bloque blanco). */
+.video-frame, .player-wrap { background: #05070a; }
