@@ -3,6 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f"><meta name="description" content="Un rincón personal para compartir música, canciones y mensajes."><title>Gustin sin A · Mi música</title><link rel="stylesheet" href="./assets/site.css?v=20261126c"><link rel="stylesheet" href="./assets/polish.css?v=20261203b"></head>
 <body>
 <div class="ambient" id="ambient"></div>
+<div class="page-atmosphere" aria-hidden="true"><img class="atmosphere-vinyl" src="./assets/decor-vinyl.png" alt=""><img class="atmosphere-headphones" src="./assets/decor-headphones.png" alt=""><div class="atmosphere-smoke"></div><div class="atmosphere-dust" id="atmosphereDust"></div></div>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 <div class="top-tools" id="adminTools" hidden>
   <button class="tool whatsapp" id="sharePromo">Compartir en WhatsApp ↗</button><button class="tool" data-open="style">Colores y neón</button><button class="tool" data-open="spotlight">Mi sección</button><button class="tool" data-open="editor">Editar mi página +</button><button class="tool logout" id="logout">Salir</button>
@@ -43,7 +44,8 @@
 </main>
 
 <div class="entry" id="entry" hidden>
-  <div class="entry-backdrop" aria-hidden="true"><span class="entry-vinyl"></span><span class="entry-orbit entry-orbit-one"></span><span class="entry-orbit entry-orbit-two"></span><span class="entry-note note-one">♫</span><span class="entry-note note-two">♪</span><span class="entry-note note-three">♬</span><span class="entry-star star-one">✧</span><span class="entry-star star-two">☆</span><span class="entry-signature" id="entrySignature">Gustin sin A.</span><span class="entry-cloud entry-cloud-one"></span><span class="entry-cloud entry-cloud-two"></span></div>
+  <img class="entry-reference" src="./assets/entry-reference.jpg" alt="" aria-hidden="true">
+  <div class="entry-atmosphere" aria-hidden="true"><span class="entry-haze"></span><span class="entry-light-path"></span><span class="entry-spark entry-spark-one">✦</span><span class="entry-spark entry-spark-two">✧</span><span class="entry-spark entry-spark-three">·</span><span id="entrySignature" hidden></span></div>
   <div class="entry-card"><div class="entry-disc"><img src="./assets/avatar-placeholder.svg" alt="" id="entryAvatar"><span>♫</span></div><div class="eyebrow">MIS TEMAS · MI MUNDO</div><h2 id="entryName">Gustin sin A.</h2><p id="entrySong">Anuel AA - ATRAPADO</p><div class="entry-actions"><button class="primary-button" id="enterWithSound">Tocá para entrar ↗</button><button class="quiet-button" id="enterSilent">Entrar sin sonido</button></div></div>
   <div class="entry-footer" aria-hidden="true"><i></i><span>♫</span><i></i></div>
 </div>
@@ -83,7 +85,7 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./assets/app.js?v=20261203b" defer></script>
-<script src="./assets/status.js?v=20261126c" defer></script><script src="./assets/entry.js?v=20261203b" defer></script>
+<script src="./assets/status.js?v=20261126c" defer></script><script src="./assets/entry.js?v=20261203c" defer></script><script src="./assets/experience.js?v=20261203c" defer></script>
 </body></html>
 
 
