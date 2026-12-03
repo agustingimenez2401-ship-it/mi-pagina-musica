@@ -2,7 +2,7 @@
 .page-smoke-canvas,.entry-smoke-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;will-change:transform;}
 .page-smoke-canvas{opacity:.68;mask-image:linear-gradient(to top,#000 0%,#000 34%,transparent 82%)}
 .entry-smoke-canvas{z-index:1;opacity:.84;mask-image:linear-gradient(to top,#000 0%,#000 38%,transparent 84%)}
-.entry-vinyl-spin{position:absolute;z-index:0;left:56.4%;top:3.8%;width:min(39vw,80vh);height:auto;object-fit:contain;clip-path:circle(42.7% at 50% 40%);transform:translateX(-50%);transform-origin:50% 40%;opacity:.035;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #e7edf310);animation:hero-record-rotation 86s linear infinite;will-change:transform}
+.entry-vinyl-spin{position:absolute;z-index:0;left:56.4%;top:3.8%;width:min(39vw,80vh);height:auto;object-fit:contain;clip-path:circle(42.7% at 50% 40%);transform:translateX(-50%);transform-origin:50% 40%;opacity:.035;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #e7edf310);animation:hero-record-rotation 58s linear infinite;will-change:transform}
 .entry[hidden]{display:none!important}.entry-haze{display:none!important}.entry-light-path{display:none!important}.entry-spark{z-index:4}.entry-card{z-index:5}
 .entry-card{border-color:#e9edf34d;box-shadow:0 34px 100px #000c,inset 0 1px #ffffff20,0 0 44px #dce4f019;transition:border-color .35s ease,box-shadow .35s ease}
 .entry-card:hover{border-color:#ffffff78;box-shadow:0 36px 105px #000d,inset 0 1px #ffffff2a,0 0 56px #dce4f026}

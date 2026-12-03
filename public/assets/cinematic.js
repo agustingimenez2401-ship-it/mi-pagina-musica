@@ -3,7 +3,7 @@
   if (reduced.matches) return;
   const entry = document.querySelector('#entry');
   const configs = [
-    { id: 'entrySmokeCanvas', count: innerWidth < 650 ? 7 : 16, strength: .82, floor: .66, ceiling: 1.08 },
+    { id: 'entrySmokeCanvas', count: innerWidth < 650 ? 7 : 16, strength: .82, floor: .80, ceiling: 1.10 },
     { id: 'pageSmokeCanvas', count: innerWidth < 650 ? 4 : 9, strength: .22, floor: .70, ceiling: 1.12 }
   ];
   const scenes = configs.map(config => {
@@ -13,7 +13,7 @@
     const random = (() => { let seed = config.id.length * 719 + 4021; return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; })();
     const clouds = Array.from({ length: config.count }, (_, i) => ({
       x: random() * 1.3 - .15, y: config.floor + random() * (config.ceiling - config.floor),
-      size: .20 + random() * .31, rise: .006 + random() * .011,
+      size: .14 + random() * .23, rise: .006 + random() * .011,
       drift: (random() - .5) * .022, sway: .005 + random() * .012,
       phase: random() * Math.PI * 2, alpha: .55 + random() * .4,
       texture: makeCloudTexture(random() * 50 + i)
