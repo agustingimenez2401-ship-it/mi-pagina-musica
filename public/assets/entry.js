@@ -7,4 +7,3 @@ window.closeEntry = function () {
     entry.classList.remove('is-leaving');
   }, 500);
 };
-

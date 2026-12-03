@@ -1,0 +1,32 @@
+/* GUSTIN SIN A. — cinematic layers and motion polish. */
+.page-smoke-canvas,.entry-smoke-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;will-change:transform;}
+.page-smoke-canvas{opacity:.68;mask-image:linear-gradient(to top,#000 0%,#000 34%,transparent 82%)}
+.entry-smoke-canvas{z-index:1;opacity:.84;mask-image:linear-gradient(to top,#000 0%,#000 38%,transparent 84%)}
+.entry-vinyl-spin{position:absolute;z-index:0;left:56.4%;top:3.8%;width:min(39vw,80vh);height:auto;object-fit:contain;clip-path:circle(42.7% at 50% 40%);transform:translateX(-50%);transform-origin:50% 40%;opacity:.035;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #e7edf310);animation:hero-record-rotation 86s linear infinite;will-change:transform}
+.entry[hidden]{display:none!important}.entry-haze{display:none!important}.entry-light-path{display:none!important}.entry-spark{z-index:4}.entry-card{z-index:5}
+.entry-card{border-color:#e9edf34d;box-shadow:0 34px 100px #000c,inset 0 1px #ffffff20,0 0 44px #dce4f019;transition:border-color .35s ease,box-shadow .35s ease}
+.entry-card:hover{border-color:#ffffff78;box-shadow:0 36px 105px #000d,inset 0 1px #ffffff2a,0 0 56px #dce4f026}
+.entry-card .primary-button{position:relative;overflow:hidden;box-shadow:0 0 24px #ffffff1b}
+.entry-card .primary-button:after{content:"";position:absolute;inset:-50% auto -50% -40%;width:32%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#fff9,transparent);transition:left .65s ease}
+.entry-card .primary-button:hover:after{left:120%}
+.entry-disc{overflow:hidden;border-radius:50%;background:#14161b}
+.entry-disc img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+.page-atmosphere .atmosphere-vinyl{animation-duration:84s;filter:drop-shadow(0 24px 30px #000b) drop-shadow(0 0 18px #d9e0ed18)}
+.page-atmosphere .atmosphere-headphones{animation-duration:13s;filter:drop-shadow(0 24px 30px #000b) brightness(1.08)}
+.section-card,.spotlight{position:relative;isolation:isolate;overflow:hidden;border-color:#ffffff30;box-shadow:0 22px 75px #0008,inset 0 1px #ffffff09;transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s ease,box-shadow .35s ease}
+.section-card:after,.spotlight:after{content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(112deg,transparent 17%,#ffffff0b 43%,transparent 67%);transform:translateX(-105%);transition:transform .85s ease}
+.section-card:hover,.spotlight:hover{transform:translateY(-2px);border-color:#ffffff46;box-shadow:0 28px 85px #000a,inset 0 1px #ffffff10}
+.section-card:hover:after,.spotlight:hover:after{transform:translateX(105%)}
+.track-row{position:relative;overflow:hidden;background:linear-gradient(110deg,#0d1016df,#0a0c11d9);border-color:#ffffff0c;transition:background .28s ease,border-color .28s ease,transform .28s ease,box-shadow .28s ease}
+.track-row:hover{transform:translateX(3px);background:linear-gradient(110deg,#171a20e8,#0c0e13e8);border-color:#ffffff2c;box-shadow:inset 2px 0 #ffffff5e,0 8px 26px #0006}
+.track-art{border-color:#ffffff30;box-shadow:0 0 0 3px #ffffff05,0 8px 20px #0008}
+.profile-head h1,.section-card h2,.spotlight h2{text-shadow:0 0 28px #ffffff16}
+.primary-button,.tool,.mini-button,.cinema-button,.add-button,.quiet-button{position:relative;overflow:hidden}
+.track-row.active:not(.is-playing) .track-play:after{content:none;display:none}
+.track-row.active:not(.is-playing) .track-play{font-size:inherit}
+.track-row.is-playing .track-play:after{content:"";display:inline-block;width:10px;height:14px;vertical-align:middle;background:linear-gradient(to right,#fff 0 2px,transparent 2px 4px,#fff 4px 6px,transparent 6px 8px,#fff 8px 10px);background-size:10px 100%;animation:equalizer 650ms ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #fff9)}
+.track-row.is-playing .track-play{font-size:0}
+@keyframes hero-record-rotation{to{transform:translateX(-50%) rotate(360deg)}}
+@media(max-width:800px){.entry-vinyl-spin{display:none}}
+@media(max-width:650px){.page-smoke-canvas{opacity:.48}.entry-smoke-canvas{opacity:.72}.section-card:hover,.spotlight:hover,.track-row:hover{transform:none}.entry-card:hover{box-shadow:0 30px 80px #000b,inset 0 1px #ffffff1b,0 0 35px #dce4f013}}
+@media(prefers-reduced-motion:reduce){.page-smoke-canvas,.entry-smoke-canvas{display:none}.entry-vinyl-spin{animation:none;will-change:auto}.entry-card,.entry-card .primary-button:after,.section-card,.spotlight,.section-card:after,.spotlight:after,.track-row{transition:none!important}}

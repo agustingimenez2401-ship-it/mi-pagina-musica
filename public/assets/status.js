@@ -67,18 +67,30 @@
 
   function cueData() {
     const rows = form.lyrics.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    const timedRows = rows.flatMap(row => {
+    const parsedRows = rows.flatMap(row => {
       if (/^\[(?:ti|ar|al|by|length|re|ve|offset|kana|la|au):/i.test(row)) return [];
       const stamps = [...row.matchAll(/\[(?:(\d{1,2}):)?(\d{1,2})(?:\.(\d{1,3}))?\]/g)];
-      if (!stamps.length) return [];
       const text = row.replace(/\[(?:(\d{1,2}):)?(\d{1,2})(?:\.(\d{1,3}))?\]/g, '').trim();
       if (!text) return [];
+      if (!stamps.length) return [{ text, start: null }];
       return stamps.map(m => ({ text, start: (Number(m[1] || 0) * 60) + Number(m[2]) + Number(`0.${m[3] || 0}`) }));
-    }).sort((a, b) => a.start - b.start);
-    if (timedRows.length) return timedRows;
-    const lyricRows = rows.filter(row => !/^\[(?:ti|ar|al|by|length|re|ve|offset|kana|la|au):/i.test(row));
+    });
+    if (parsedRows.some(cue => cue.start !== null)) {
+      const duration = Number(form.duration.value) || 30;
+      for (let i = 0; i < parsedRows.length; i++) {
+        if (parsedRows[i].start !== null) continue;
+        let before = i - 1, after = i + 1;
+        while (before >= 0 && parsedRows[before].start === null) before--;
+        while (after < parsedRows.length && parsedRows[after].start === null) after++;
+        if (before >= 0 && after < parsedRows.length) parsedRows[i].start = parsedRows[before].start + (parsedRows[after].start - parsedRows[before].start) * (i - before) / (after - before);
+        else if (after < parsedRows.length) parsedRows[i].start = parsedRows[after].start * i / Math.max(1, after);
+        else if (before >= 0) parsedRows[i].start = parsedRows[before].start + (duration - parsedRows[before].start) * (i - before) / Math.max(1, parsedRows.length - before);
+        else parsedRows[i].start = i * duration / Math.max(1, parsedRows.length);
+      }
+      return parsedRows.sort((a, b) => a.start - b.start);
+    }
     const duration = Number(form.duration.value) || 30;
-    return lyricRows.map((text, i) => ({ text, start: i * duration / Math.max(1, lyricRows.length) }));
+    return parsedRows.map((cue, i) => ({ ...cue, start: i * duration / Math.max(1, parsedRows.length) }));
   }
   function lines() { return cueData().map(cue => cue.text); }
   function dimensions() {
@@ -414,4 +426,3 @@
     } catch (error) { if (error?.name !== 'AbortError') setMessage('El video sigue descargado. Podés adjuntarlo al Estado de WhatsApp.'); }
   });
 })();
-

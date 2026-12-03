@@ -27,4 +27,3 @@ Los reproductores de YouTube y Spotify no entregan el audio al editor para incor
 La clave no está escrita en los archivos públicos. KV hace que las personalizaciones, comentarios y aportes se compartan entre visitantes. Sin la binding `MUSIC_DATA`, la página abre con los datos iniciales, pero no sincroniza cambios.
 
 Los audios propios aceptan hasta 8 MB. Las imágenes se guardan en KV.
-
