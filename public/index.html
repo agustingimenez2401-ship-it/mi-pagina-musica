@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f"><meta name="description" content="Un rincón personal para compartir música, canciones y mensajes."><title>Gustin sin A · Mi música</title><link rel="stylesheet" href="./assets/site.css?v=20261126c"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f"><meta name="description" content="Un rincón personal para compartir música, canciones y mensajes."><title>Gustin sin A · Mi música</title><link rel="stylesheet" href="./assets/site.css?v=20261126c"><link rel="stylesheet" href="./assets/polish.css?v=20261203b"></head>
 <body>
 <div class="ambient" id="ambient"></div>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -8,7 +8,9 @@
   <button class="tool whatsapp" id="sharePromo">Compartir en WhatsApp ↗</button><button class="tool" data-open="style">Colores y neón</button><button class="tool" data-open="spotlight">Mi sección</button><button class="tool" data-open="editor">Editar mi página +</button><button class="tool logout" id="logout">Salir</button>
 </div>
 <main class="page" id="page">
+  <div class="hero-grid">
   <section class="profile-head">
+    <span class="profile-kicker"><i></i> ESPACIO PERSONAL · MÚSICA EN LOOP</span>
     <button class="avatar-wrap" id="badgeButton" aria-label="Insignia animada"><img class="avatar" id="avatar" src="./assets/avatar-placeholder.svg" alt="Foto de perfil"><span class="badge" id="badge">✦</span></button>
     <div class="logo" id="brandLogo">✦</div>
     <h1 id="profileName">Gustin sin A.</h1><div class="word" id="dayWord">Hoy sin U</div><div class="tiny-star">✳</div>
@@ -28,6 +30,7 @@
     <div class="player-meta"><div><h2 id="featuredTitle">Anuel AA - ATRAPADO</h2><span class="muted" id="featuredArtist">JJSOUND · YOUTUBE</span></div><div class="player-actions"><button class="status-open" id="statusOpen" hidden>✦ <span>Crear video para tu estado</span></button><button class="cinema-button" id="cinemaOpen">◱ <span>Modo cine</span></button></div></div>
     <div class="reactions" id="reactionArea"><span>¿Qué te pareció?</span><button data-reaction="🔥" aria-label="Reaccionar con fuego">🔥 <b>0</b></button><button data-reaction="🖤" aria-label="Reaccionar con corazón negro">🖤 <b>0</b></button><button data-reaction="🥶" aria-label="Reaccionar con frío">🥶 <b>0</b></button></div>
   </section>
+  </div>
 
   <section class="music-section" id="musicSection">
     <div class="section-heading"><div><div class="eyebrow">GUARDADOS</div><h2>Mis temas <small id="trackCount">25 temas</small></h2></div><div class="list-tools"><label class="search"><span>⌕</span><input id="trackSearch" type="search" placeholder="Buscar tema" aria-label="Buscar tema"></label><button class="add-button" id="addTrack">＋</button></div></div>
@@ -39,7 +42,11 @@
   <footer class="footer"><span>Hecha para escuchar, compartir y quedarse un rato.</span><span class="signature" id="signature"></span><a href="/admin/">Mi acceso</a></footer>
 </main>
 
-<div class="entry" id="entry" hidden><div class="entry-card"><div class="entry-disc"><img src="./assets/avatar-placeholder.svg" alt="" id="entryAvatar"><span>♫</span></div><div class="eyebrow">MIS TEMAS · MI MUNDO</div><h2 id="entryName">Gustin sin A.</h2><p id="entrySong">Anuel AA - ATRAPADO</p><div class="entry-actions"><button class="primary-button" id="enterWithSound">Tocá para entrar ↗</button><button class="quiet-button" id="enterSilent">Entrar sin sonido</button></div></div></div>
+<div class="entry" id="entry" hidden>
+  <div class="entry-backdrop" aria-hidden="true"><span class="entry-vinyl"></span><span class="entry-orbit entry-orbit-one"></span><span class="entry-orbit entry-orbit-two"></span><span class="entry-note note-one">♫</span><span class="entry-note note-two">♪</span><span class="entry-note note-three">♬</span><span class="entry-star star-one">✧</span><span class="entry-star star-two">☆</span><span class="entry-signature" id="entrySignature">Gustin sin A.</span><span class="entry-cloud entry-cloud-one"></span><span class="entry-cloud entry-cloud-two"></span></div>
+  <div class="entry-card"><div class="entry-disc"><img src="./assets/avatar-placeholder.svg" alt="" id="entryAvatar"><span>♫</span></div><div class="eyebrow">MIS TEMAS · MI MUNDO</div><h2 id="entryName">Gustin sin A.</h2><p id="entrySong">Anuel AA - ATRAPADO</p><div class="entry-actions"><button class="primary-button" id="enterWithSound">Tocá para entrar ↗</button><button class="quiet-button" id="enterSilent">Entrar sin sonido</button></div></div>
+  <div class="entry-footer" aria-hidden="true"><i></i><span>♫</span><i></i></div>
+</div>
 
 <dialog class="modal" id="modal"><form method="dialog" class="modal-shell"><header class="modal-head"><div><div class="eyebrow" id="modalEyebrow">MI PÁGINA</div><h2 id="modalTitle">Editar</h2></div><button class="close-button" value="cancel" aria-label="Cerrar">×</button></header><div class="modal-body" id="modalBody"></div><footer class="modal-foot" id="modalFoot"></footer></form></dialog>
 <dialog class="cinema" id="cinema"><button class="close-button" id="cinemaClose" aria-label="Cerrar modo cine">×</button><div class="cinema-player" id="cinemaPlayer"></div><div class="cinema-caption" id="cinemaCaption"></div></dialog>
@@ -75,8 +82,8 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./assets/app.js?v=20261126c" defer></script>
-<script src="./assets/status.js?v=20261126c" defer></script>
+<script src="./assets/app.js?v=20261203b" defer></script>
+<script src="./assets/status.js?v=20261126c" defer></script><script src="./assets/entry.js?v=20261203b" defer></script>
 </body></html>
 
 
