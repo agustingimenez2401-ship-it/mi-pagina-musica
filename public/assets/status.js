@@ -197,14 +197,32 @@
       const active = wrapText(bodyLines[idx], maxTextW, ctx.font);
       const animation = form.animation?.value || 'soft';
       const pulse = animation === 'pulse' ? 1 + Math.sin(time * 5.2) * .025 : 1;
-      const entrance = animation === 'soft' ? .92 + easedProgress * .08 : animation === 'karaoke' ? .97 + easedProgress * .03 : pulse;
-      ctx.save(); ctx.globalAlpha = animation === 'soft' ? .72 + easedProgress * .28 : 1;
-      ctx.translate(w / 2, centerY + (1 - easedProgress) * h * .018); ctx.scale(entrance, entrance);
+      const impact = animation === 'impact' ? .86 + easedProgress * .14 + Math.sin(easedProgress * Math.PI) * .09 : 1;
+      const entrance = animation === 'soft' ? .92 + easedProgress * .08 : animation === 'karaoke' || animation === 'word' ? .97 + easedProgress * .03 : animation === 'rise' ? .88 + easedProgress * .12 : impact * pulse;
+      const enterY = animation === 'rise' ? (1 - easedProgress) * h * .055 : (1 - easedProgress) * h * .018;
+      const glitchX = animation === 'glitch' ? Math.sin(time * 31) * w * .002 : 0;
+      ctx.save(); ctx.globalAlpha = animation === 'soft' || animation === 'rise' ? .55 + easedProgress * .45 : 1;
+      ctx.translate(w / 2 + glitchX, centerY + enterY); ctx.scale(entrance, entrance);
       active.slice(0, 3).forEach((line, n) => {
         const y = (n - (Math.min(3, active.length) - 1) / 2) * fontSize * 1.12;
         if (animation === 'karaoke') { const tint = ctx.createLinearGradient(-maxTextW / 2, 0, maxTextW / 2, 0); tint.addColorStop(0, palette[2]); tint.addColorStop(Math.max(.02, Math.min(.98, easedProgress)), palette[2]); tint.addColorStop(Math.min(1, easedProgress + .015), palette[3]); tint.addColorStop(1, palette[3]); ctx.fillStyle = tint; }
         else ctx.fillStyle = palette[3];
-        ctx.fillText(line, 0, y, maxTextW);
+        if (animation === 'word') {
+          const words = line.split(/\\s+/), widths = words.map(word => ctx.measureText(word).width), gap = ctx.measureText(' ').width;
+          const total = widths.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, words.length - 1);
+          const activeWord = Math.min(words.length - 1, Math.floor(easedProgress * words.length));
+          let x = -total / 2; ctx.textAlign = 'left';
+          words.forEach((word, wordIndex) => {
+            ctx.globalAlpha = wordIndex < activeWord ? .76 : wordIndex === activeWord ? 1 : .34;
+            ctx.fillStyle = wordIndex === activeWord ? palette[2] : palette[3];
+            if (wordIndex === activeWord) { ctx.shadowColor = palette[2]; ctx.shadowBlur = w * .035; }
+            ctx.fillText(word, x, y); ctx.shadowBlur = 0; x += widths[wordIndex] + gap;
+          });
+          ctx.textAlign = 'center'; ctx.globalAlpha = 1;
+        } else {
+          if (animation === 'glitch') { ctx.save(); ctx.globalAlpha = .22; ctx.fillStyle = '#9ce5ff'; ctx.fillText(line, -w * .004, y, maxTextW); ctx.restore(); ctx.fillStyle = palette[3]; }
+          ctx.fillText(line, 0, y, maxTextW);
+        }
       });
       ctx.restore();
     } else {

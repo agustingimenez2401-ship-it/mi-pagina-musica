@@ -1,9 +1,10 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const entry = document.querySelector('#entry');
+  const visualSettings = () => window.gustinGetVisualSettings?.() || {};
   const configs = [
     { id: 'entrySmokeCanvas', count: innerWidth < 650 ? 7 : 16, strength: .82, floor: .80, ceiling: 1.10 },
-    { id: 'pageSmokeCanvas', count: innerWidth < 650 ? 4 : 9, strength: .22, floor: .70, ceiling: 1.12 }
+    { id: 'pageSmokeCanvas', count: innerWidth < 650 ? 6 : 11, strength: .46, floor: .70, ceiling: 1.12 }
   ];
   let scenes = [];
   function initializeScenes() {
@@ -76,7 +77,9 @@
         if (cloud.x > 1.38) cloud.x = -.32;
         const cw = w * cloud.size, ch = cw * .46;
         const sway = Math.sin(now * .0002 + cloud.phase) * 12;
-        ctx.globalAlpha = config.strength * cloud.alpha;
+        const settings = visualSettings();
+        const smokeGain = Math.max(0, Math.min(100, Number(settings.smokeIntensity ?? 62))) / 62;
+        ctx.globalAlpha = config.strength * cloud.alpha * smokeGain;
         ctx.save(); ctx.translate(cloud.x * w + sway, cloud.y * h);
         ctx.rotate(Math.sin(now * .00013 + cloud.phase) * .10);
         ctx.drawImage(cloud.texture, -cw / 2, -ch / 2, cw, ch); ctx.restore();
@@ -86,7 +89,10 @@
     raf = requestAnimationFrame(frame);
   }
   function start() {
-    if (reduced.matches) { stop(); return; }
+    const settings = visualSettings();
+    if (reduced.matches || settings.motionEnabled === false || settings.smokeEnabled === false || Number(settings.smokeIntensity ?? 62) < 2) {
+      stop(); scenes.forEach(scene => scene.ctx.clearRect(0, 0, scene.width(), scene.height())); return;
+    }
     initializeScenes();
     scenes.forEach(scene => { if (visible(scene)) scene.resize(); });
     if (!raf) raf = requestAnimationFrame(frame);
@@ -96,5 +102,6 @@
   new MutationObserver(() => requestAnimationFrame(start)).observe(entry || document.body, { attributes: true, attributeFilter: ['hidden', 'class'] });
   addEventListener('resize', start, { passive: true });
   reduced.addEventListener?.('change', () => reduced.matches ? stop() : start());
+  window.addEventListener('gustin:visual-settings', start);
   start();
 })();

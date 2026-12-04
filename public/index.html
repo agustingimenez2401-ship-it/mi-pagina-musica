@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f"><meta name="description" content="Un rincón personal para compartir música, canciones y mensajes."><title>Gustin sin A · Mi música</title><link rel="stylesheet" href="./assets/site.css?v=20261126c"><link rel="stylesheet" href="./assets/polish.css?v=20261203c"><link rel="stylesheet" href="./assets/cinematic.css?v=20261203i"><link rel="stylesheet" href="./assets/refine.css?v=20261203r1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b0f"><meta name="description" content="Un rincón personal para compartir música, canciones y mensajes."><title>Gustin sin A · Mi música</title><link rel="stylesheet" href="./assets/site.css?v=20261126c"><link rel="stylesheet" href="./assets/polish.css?v=20261203c"><link rel="stylesheet" href="./assets/cinematic.css?v=20261203j"><link rel="stylesheet" href="./assets/refine.css?v=20261203r1"></head>
 <body>
 <div class="ambient" id="ambient"></div>
 <div class="page-atmosphere" aria-hidden="true"><canvas class="page-smoke-canvas" id="pageSmokeCanvas"></canvas><img class="atmosphere-vinyl" src="./assets/decor-vinyl.png" alt=""><img class="atmosphere-headphones" src="./assets/decor-headphones.png" alt=""><div class="atmosphere-smoke"></div><div class="atmosphere-dust" id="atmosphereDust"></div></div>
+<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
 <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 <div class="top-tools" id="adminTools" hidden>
   <button class="tool whatsapp" id="sharePromo">Compartir en WhatsApp ↗</button><button class="tool" data-open="style">Colores y neón</button><button class="tool" data-open="spotlight">Mi sección</button><button class="tool" data-open="editor">Editar mi página +</button><button class="tool logout" id="logout">Salir</button>
@@ -64,7 +65,7 @@
           <label>Duración<select id="statusDuration"><option value="12">12 segundos</option><option value="20">20 segundos</option><option value="30" selected>30 segundos</option><option value="60">60 segundos</option></select></label>
           <label>Estilo<select id="statusTheme"><option value="ice">Nieve azul</option><option value="neon">Neón verde</option><option value="violet">Violeta</option><option value="rose">Rosa</option><option value="sunset">Atardecer</option><option value="cyber">Cyber</option><option value="mono">Blanco y negro</option></select></label>
           <label>Letra<select id="statusFont"><option value="bold">Fuerte</option><option value="serif">Elegante</option><option value="clean">Simple</option></select></label>
-          <label>Animación<select id="statusAnimation"><option value="soft">Suave</option><option value="karaoke">Karaoke</option><option value="pulse">Pulso</option></select></label>
+          <label>Animación<select id="statusAnimation"><option value="soft">Suave</option><option value="karaoke">Karaoke</option><option value="word">Palabra a palabra</option><option value="rise">Ascenso cinematográfico</option><option value="impact">Golpe de beat</option><option value="glitch">Interferencia</option><option value="pulse">Pulso</option></select></label>
         </div>
         <label class="file-pick">Fondo propio <small>Opcional · la imagen se procesa en tu navegador.</small><input id="statusBackground" type="file" accept="image/*"></label>
         <label class="file-pick">Canción para el MP4 <small>Elegí una canción que ya tenga audio cargado o subí un MP3/M4A/WAV. YouTube y Spotify no se pueden copiar directamente al video.</small><select id="statusTrack"><option value="">Elegir canción guardada…</option></select></label>
@@ -83,7 +84,7 @@
   </form>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="./assets/app.js?v=20261203r1" defer></script>
-<script src="./assets/status.js?v=20261126c" defer></script><script src="./assets/entry.js?v=20261203c" defer></script><script src="./assets/experience.js?v=20261203d" defer></script><script src="./assets/cinematic.js?v=20261203i" defer></script><script src="./assets/playback-visual.js?v=20261203a" defer></script>
+<script src="./assets/app.js?v=20261203r2" defer></script>
+<script src="./assets/status.js?v=20261203d" defer></script><script src="./assets/entry.js?v=20261203c" defer></script><script src="./assets/experience.js?v=20261203e" defer></script><script src="./assets/cinematic.js?v=20261203j" defer></script><script src="./assets/playback-visual.js?v=20261203a" defer></script>
 </body></html>
 

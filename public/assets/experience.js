@@ -1,9 +1,13 @@
 (() => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reduced = motionPreference.matches;
+  let settings = window.gustinGetVisualSettings?.() || {};
+    reduced = motionPreference.matches || settings.motionEnabled === false;
+    document.body.classList.toggle('cursor-off', settings.cursorGlowEnabled === false);
   const atmosphere = document.querySelector('.page-atmosphere');
   const entry = document.querySelector('#entry');
   const dust = document.querySelector('#atmosphereDust');
+  const cursorLight = document.querySelector('#cursorLight');
+  let settings = window.gustinGetVisualSettings?.() || {};
 
   function syncMotion() {
     reduced = motionPreference.matches;
@@ -30,18 +34,25 @@
   }
   syncMotion();
   motionPreference.addEventListener?.('change', syncMotion);
+  window.addEventListener('gustin:visual-settings', syncMotion);
 
   let frame = 0;
   window.addEventListener('pointermove', (event) => {
-      if (reduced) return;
+      if (reduced || (settings.parallaxEnabled === false && settings.cursorGlowEnabled === false)) return;
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         const x = (event.clientX / window.innerWidth - 0.5) * 15;
         const y = (event.clientY / window.innerHeight - 0.5) * 12;
-        document.documentElement.style.setProperty('--pointer-x', `${x}px`);
-        document.documentElement.style.setProperty('--pointer-y', `${y}px`);
-        entry?.style.setProperty('--entry-x', `${x * -0.55}px`);
-        entry?.style.setProperty('--entry-y', `${y * -0.55}px`);
+        if (settings.parallaxEnabled !== false) {
+          document.documentElement.style.setProperty('--pointer-x', `${x}px`);
+          document.documentElement.style.setProperty('--pointer-y', `${y}px`);
+          entry?.style.setProperty('--entry-x', `${x * -0.55}px`);
+          entry?.style.setProperty('--entry-y', `${y * -0.55}px`);
+        }
+        if (settings.cursorGlowEnabled !== false) {
+          cursorLight?.style.setProperty('--cursor-x', `${event.clientX}px`);
+          cursorLight?.style.setProperty('--cursor-y', `${event.clientY}px`);
+        }
         frame = 0;
       });
     }, { passive: true });
